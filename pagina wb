@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virus & Malware Lab: Guía Completa de Amenazas y Antivirus</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #090a0f, #121829, #05070c);
+            color: #d1d5db;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* ENCABEZADO Y BARRA DE NAVEGACIÓN FIJA */
+        header {
+            background: rgba(5, 7, 12, 0.95);
+            border-bottom: 2px solid #00f2fe;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px 5px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, #00f2fe, #9b51e0, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .header-content p {
+            color: #8f9cae;
+            font-size: 0.95rem;
+        }
+
+        /* MENÚ DE NAVEGACIÓN */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        nav a {
+            color: #a0aec0;
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        nav a:hover {
+            color: #00f2fe;
+            border-color: #00f2fe;
+            background: rgba(0, 242, 254, 0.1);
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        main {
+            max-width: 1100px;
+            margin: 160px auto 30px;
+            padding: 0 20px;
+        }
+
+        /* SECCIONES Y APARTADOS */
+        .section-block {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            scroll-margin-top: 150px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #00ff88;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid rgba(0, 255, 136, 0.2);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #00f2fe;
+            margin: 15px 0 10px;
+        }
+
+        p {
+            line-height: 1.7;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+
+        /* MARCOS DE IMÁGENES ESTILIZADOS */
+        .image-frame {
+            position: relative;
+            border: 2px solid #00f2fe;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+            margin: 20px 0;
+            background: #000;
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .image-frame:hover img {
+            transform: scale(1.03);
+        }
+
+        /* GRILLA Y TARJETAS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #131722, #0d0f17);
+            border: 1px solid #22293a;
+            border-radius: 12px;
+            padding: 20px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: #ff007f;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 0, 127, 0.2);
+        }
+
+        /* TABLA COMPARATIVA */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background: #0d0f17;
+        }
+
+        th, td {
+            padding: 14px 18px;
+            border-bottom: 1px solid #22293a;
+        }
+
+        th {
+            background-color: rgba(0, 242, 254, 0.15);
+            color: #00f2fe;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        /* LISTA DE SÍNTOMAS */
+        .symptom-list {
+            list-style: none;
+        }
+
+        .symptom-list li {
+            padding: 12px;
+            margin-bottom: 10px;
+            background: rgba(255, 0, 127, 0.08);
+            border-left: 4px solid #ff007f;
+            border-radius: 4px;
+        }
+
+        /* PASOS DE DESINFECCIÓN */
+        .step-box {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            background: rgba(0, 242, 254, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 242, 254, 0.1);
+        }
+
+        .step-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00f2fe;
+            min-width: 35px;
+            height: 35px;
+            background: rgba(0, 242, 254, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* CONSOLA DE TERMINAL */
+        .terminal {
+            background: #030407;
+            border: 1px solid #00ff88;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            color: #00ff88;
+        }
+
+        /* ESTILOS DECORADOS PARA EL FORMULARIO INTEGRADO */
+        .form-wrapper {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cyber-form {
+            width: 100%;
+            background: linear-gradient(145deg, #131722, #0d0f17);
+            border: 2px solid #00f2fe;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+        }
+
+        .cyber-form ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .cyber-form li {
+            margin-bottom: 18px;
+        }
+
+        .cyber-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #00f2fe;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .cyber-form input, 
+        .cyber-form textarea {
+            width: 100%;
+            padding: 10px 12px;
+            background: rgba(5, 7, 12, 0.8);
+            border: 1px solid #22293a;
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .cyber-form input:focus, 
+        .cyber-form textarea:focus {
+            border-color: #00ff88;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .cyber-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .contenedor-boton {
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .btn-submit {
+            display: inline-block;
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #00ff88;
+            border-radius: 25px;
+            background: linear-gradient(90deg, #00ff88, #00f2fe);
+            color: #05070c;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+            transform: scale(1.02);
+        }
+
+        .btn-resumen {
+            display: inline-block;
+            padding: 10px 20px;
+            border: 1px solid #ff007f;
+            border-radius: 20px;
+            background: rgba(255, 0, 127, 0.1);
+            color: #ff007f;
+            font-weight: bold;
+            font-size: 13px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-resumen:hover {
+            background: rgba(255, 0, 127, 0.25);
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>🦠 Virus & Malware Lab</h1>
+            <p>Guía Completa de Amenazas Informáticas, Detección y Antivirus</p>
+        </div>
+        <nav>
+            <a href="#virus">1. Todo sobre Virus</a>
+            <a href="#antivirus">2. Todo sobre Antivirus</a>
+            <a href="#tabla">3. Comparativa de Motores</a>
+            <a href="#deteccion">4. Diagnóstico</a>
+            <a href="#desinfeccion">5. Desinfección</a>
+            <a href="#prevencion">6. Prevención</a>
+            <a href="#contacto">7. Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- APARTADO 1 -->
+        <div id="virus" class="section-block">
+            <h2 class="section-title">🦠 Apartado 1: El Universo del Malware</h2>
+            <p>Un <strong>virus informático</strong> o malware es un código diseñado para alterar el funcionamiento de un dispositivo, copiar o cifrar datos y propagarse a otros sistemas sin autorización.</p>
+            
+            <div class="image-frame">
+                <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80" alt="Cybersecurity Threat Visualization">
+            </div>
+
+            <h3>Tipos de Amenazas Principales:</h3>
+            <div class="grid">
+                <div class="card">
+                    <h3>Ransomware</h3>
+                    <p>Secuestra tus archivos mediante cifrado fuerte y exige un pago en criptomonedas para entregarte la clave de rescate.</p>
+                </div>
+                <div class="card">
+                    <h3>Troyanos</h3>
+                    <p>Se camuflan como programas legítimos o juegos. Al ejecutarse, abren una puerta trasera (backdoor) para el atacante.</p>
+                </div>
+                <div class="card">
+                    <h3>Gusanos (Worms)</h3>
+                    <p>Tienen la capacidad de duplicarse y propagarse automáticamente por toda la red local explotando puertos vulnerables.</p>
+                </div>
+                <div class="card">
+                    <h3>Spyware / Keylogger</h3>
+                    <p>Funciona de forma oculta registrando todo lo que escribes en el teclado para robar usuarios, claves bancarias y correos.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- APARTADO 2 -->
+        <div id="antivirus" class="section-block">
+            <h2 class="section-title">🛡️ Apartado 2: Todo sobre Antivirus y Software de Defensa</h2>
+            <p>Un antivirus es una aplicación de seguridad encargada de monitorear, detectar, aislar y eliminar código malicioso del sistema operativo en tiempo real.</p>
+
+            <div class="image-frame" style="border-color: #00ff88;">
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80" alt="Antivirus Digital Shield">
+            </div>
+
+            <h3>Mecanismos de Protección Internos:</h3>
+            <div class="grid">
+                <div class="card">
+                    <h3>Escaneo por Firma (Hash)</h3>
+                    <p>Compara la huella digital del archivo analizado con una base de datos gigante de firmas de malware ya conocidos.</p>
+                </div>
+                <div class="card">
+                    <h3>Análisis Heurístico</h3>
+                    <p>Inspecciona el código interno del programa buscando patrones sospechosos, detectando amenazas nuevas no registradas.</p>
+                </div>
+                <div class="card">
+                    <h3>Sandbox (Aislamiento)</h3>
+                    <p>Abre archivos sospechosos en un entorno virtual cerrado antes de permitirles ejecutar acciones en el sistema real.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- APARTADO 3 -->
+        <div id="tabla" class="section-block">
+            <h2 class="section-title">📊 Apartado 3: Tabla Comparativa de Detección</h2>
+            <p>Resumen técnico de cómo operan los distintos motores de análisis de un software antivirus moderno:</p>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Método de Detección</th>
+                            <th>Mecanismo de Acción</th>
+                            <th>Nivel de Eficiencia</th>
+                            <th>Consumo de Recursos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Firma Base (Hash)</strong></td>
+                            <td>Comparación de hashes conocidos en BD.</td>
+                            <td>Muy Alto (Malware conocido)</td>
+                            <td>Bajo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Análisis Heurístico</strong></td>
+                            <td>Escanear código en busca de funciones dañinas.</td>
+                            <td>Medio-Alto (Zero-Day)</td>
+                            <td>Medio</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sandbox (Aislamiento)</strong></td>
+                            <td>Ejecución aislada en máquina virtual.</td>
+                            <td>Excelente (Todo tipo)</td>
+                            <td>Alto</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Conducta en Vivo</strong></td>
+                            <td>Monitorea intentos ilegales de modificación.</td>
+                            <td>Crítico (Ransomware)</td>
+                            <td>Bajo-Medio</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- APARTADO 4 -->
+        <div id="deteccion" class="section-block">
+            <h2 class="section-title">⚠️ Apartado 4: ¿Cómo Diagnosticar una Infección?</h2>
+            <p>Si tu equipo presenta varios de los siguientes síntomas, es muy probable que un proceso malicioso se esté ejecutando en segundo plano:</p>
+            
+            <ul class="symptom-list">
+                <li><strong>Rendimiento Extraño:</strong> Uso del procesador (CPU) o Memoria RAM al 100% cuando no estás ejecutando ningún juego o programa.</li>
+                <li><strong>Publicidad Invasiva (Adware):</strong> Ventanas emergentes de publicidad no deseada que aparecen de la nada en el escritorio o navegador.</li>
+                <li><strong>Comportamiento del Navegador:</strong> Redirecciones automáticas hacia páginas raras al buscar en Google o cambio inesperado de tu motor de búsqueda predeterminado.</li>
+                <li><strong>Archivos Desaparecidos o Alterados:</strong> Archivos que cambian de extensión (ejemplo: `.docx.locked`) o carpetas convertidas en accesos directos.</li>
+                <li><strong>Desactivación del Sistema:</strong> El Administrador de Tareas, el Panel de Control o el propio Antivirus se cierran solos cuando intentas abrirlos.</li>
+            </ul>
+        </div>
+
+        <!-- APARTADO 5 -->
+        <div id="desinfeccion" class="section-block">
+            <h2 class="section-title">🛠️ Apartado 5: Protocolo de Respuesta y Desinfección</h2>
+            <p>Sigue este procedimiento técnico paso a paso para neutralizar la amenaza de forma segura:</p>
+            
+            <div class="step-box">
+                <div class="step-number">1</div>
+                <div>
+                    <h3>Aísla el Equipo de la Red</h3>
+                    <p>Desconecta inmediatamente el cable Ethernet o apaga el Wi-Fi para evitar que el malware envíe tus datos al atacante o contamine otros PC de la casa.</p>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <div class="step-number">2</div>
+                <div>
+                    <h3>Inicia en Modo Seguro</h3>
+                    <p>Reinicia tu sistema en "Modo Seguro con Funciones de Red". Esto evita que el malware cargue sus módulos secundarios durante el arranque.</p>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <div class="step-number">3</div>
+                <div>
+                    <h3>Elimina Archivos Temporales</h3>
+                    <p>Limpia el disco usando la herramienta nativa `cleanmgr` para deshacerte de ejecutables ocultos en la carpeta `%temp%`.</p>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <div class="step-number">4</div>
+                <div>
+                    <h3>Ejecuta un Análisis Fuera de Línea (Offline)</h3>
+                    <p>Usa herramientas de desinfección bajo demanda como **Microsoft Defender Offline** o **Malwarebytes** para realizar un escaneo profundo.</p>
+                </div>
+            </div>
+
+            <h3>Comando de Consola para Reparación del Kernel:</h3>
+            <div class="terminal">
+                <code># Abre la consola (CMD) como Administrador y ejecuta:</code><br>
+                <code>sfc /scannow</code>
+            </div>
+        </div>
+
+        <!-- APARTADO 6 -->
+        <div id="prevencion" class="section-block">
+            <h2 class="section-title">🔒 Apartado 6: Reglas de Oro para la Prevención</h2>
+            <p>El eslabón más débil de la seguridad siempre es el usuario. Sigue estas pautas para no infectarte:</p>
+            <div class="grid">
+                <div class="card">
+                    <h3>Actualizaciones</h3>
+                    <p>Mantén tu Sistema Operativo y navegadores siempre actualizados para parchear vulnerabilidades de día cero.</p>
+                </div>
+                <div class="card">
+                    <h3>Autenticación 2FA</h3>
+                    <p>Activa el doble factor de autenticación en todas tus cuentas de correo y plataformas para evitar accesos indebidos.</p>
+                </div>
+                <div class="card">
+                    <h3>Respaldo (Regla 3-2-1)</h3>
+                    <p>Conserva 3 copias de tus datos, en 2 medios distintos (Disco externo y Nube), con 1 copia fuera de tu red local.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- APARTADO 7: FORMULARIO DE CONTACTO INTEGRADO -->
+        <div id="contacto" class="section-block">
+            <h2 class="section-title">📬 Apartado 7: Formulario de Contacto</h2>
+            <p>Si tienes preguntas sobre ciberseguridad o sospechas de una infección en tu sistema, envíanos un mensaje:</p>
+
+            <div class="form-wrapper">
+                <form class="cyber-form" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="4fd5ab6f-e4fe-4111-9345-61a6ef2abad9">
+
+                    <ul>
+                        <li>
+                            <label for="name">Nombre:</label>
+                            <input type="text" id="name" name="user_name" required placeholder="Tu nombre..." />
+                        </li>
+
+                        <li>
+                            <label for="mail">Correo electrónico:</label>
+                            <input type="email" id="mail" name="user_mail" required placeholder="tu@correo.com" />
+                        </li>
+
+                        <li>
+                            <label for="msg">Mensaje:</label>
+                            <textarea id="msg" name="user_message" required placeholder="Escribe tu mensaje o consulta aquí..."></textarea>
+                        </li>
+
+                        <li class="contenedor-boton">
+                            <button type="submit" class="btn-submit">ENVIAR MENSAJE</button>
+                        </li>
+                    </ul>
+                </form>
+
+                <a href="pagina resumida.html" class="btn-resumen">VOLVER A SUBLIME TEXT</a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Virus & Malware Lab — Plataforma de aprendizaje en ciberseguridad.</p>
+    </footer>
+
+</body>
+</html>
